@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raftor — Developers</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080a0d;--bg1:#0d1117;--bg2:#131920;--bg3:#1a2330;--border:#1e2d3d;--text:#e2e8f0;--text2:#8899aa;--text3:#556677;--green:#00d97e;--red:#ff4466;--blue:#3b82f6;--purple:#8b5cf6;--font:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace}
+html,body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100%}
+
+/* NAV */
+.navbar{display:flex;align-items:center;padding:0 24px;height:48px;background:var(--bg1);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;color:var(--text)}
+.logo svg{width:24px;height:24px}
+.nav-links{display:flex;gap:2px;margin-left:16px}
+.nav-link{padding:5px 12px;border-radius:6px;font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;transition:.15s}
+.nav-link:hover{color:var(--text);background:var(--bg2)}
+.nav-link.active{color:var(--text);background:var(--bg2)}
+.nav-right{margin-left:auto}
+.btn-primary{padding:6px 16px;border-radius:6px;background:var(--blue);color:#fff;font-size:13px;font-weight:600;border:none;cursor:pointer;text-decoration:none;display:inline-block}
+
+/* HERO */
+.hero{padding:56px 48px 36px;max-width:900px}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:6px;background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.25);color:var(--purple);font-size:12px;font-weight:600;margin-bottom:20px}
+.hero h1{font-size:38px;font-weight:800;letter-spacing:-1.2px;margin-bottom:12px}
+.hero p{font-size:15px;color:var(--text2);line-height:1.65;max-width:580px}
+
+/* TABS */
+.tabs-bar{border-bottom:1px solid var(--border);background:var(--bg);position:sticky;top:48px;z-index:99}
+.tabs-inner{display:flex;padding:0 48px;overflow-x:auto}
+.tab{padding:13px 20px;font-size:13px;font-weight:600;color:var(--text3);cursor:pointer;border-bottom:2px solid transparent;transition:.15s;white-space:nowrap}
+.tab:hover{color:var(--text2)}
+.tab.active{color:var(--text);border-bottom-color:var(--purple)}
+
+/* CONTENT */
+.content{padding:0 48px 80px;display:none;max-width:900px}
+.content.active{display:block}
+
+/* ── QUICK START ── */
+.qs-intro{padding:40px 0 28px;border-bottom:1px solid var(--border);margin-bottom:40px}
+.qs-intro h2{font-size:28px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
+.qs-intro p{font-size:14px;color:var(--text2);line-height:1.65}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:36px}
+.step{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:20px}
+.step-num{font-size:10px;font-weight:700;color:var(--purple);font-family:var(--mono);letter-spacing:.8px;margin-bottom:10px}
+.step h3{font-size:14px;font-weight:700;margin-bottom:5px}
+.step p{font-size:12px;color:var(--text2);line-height:1.5}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+
+/* ── API REF ── */
+/* Top description box like HyperClaw */
+.api-intro-box{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:24px;margin:36px 0 32px}
+.api-intro-box h2{font-size:20px;font-weight:800;margin-bottom:8px}
+.api-intro-box p{font-size:13px;color:var(--text2);line-height:1.6}
+/* Endpoint blocks stacked like HyperClaw */
+.ep-block{margin-bottom:28px}
+.ep-row{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.ep-title{font-size:16px;font-weight:700;font-family:var(--mono)}
+.ep-summary{font-size:13px;color:var(--text2);margin-bottom:14px;line-height:1.5}
+/* inline badge */
+.badge{display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:var(--mono);min-width:36px}
+.badge.get{background:rgba(0,217,126,.1);color:var(--green);border:1px solid rgba(0,217,126,.2)}
+.badge.post{background:rgba(59,130,246,.1);color:var(--blue);border:1px solid rgba(59,130,246,.2)}
+.badge.del{background:rgba(255,68,102,.1);color:var(--red);border:1px solid rgba(255,68,102,.2)}
+
+/* CODE CARD */
+.code-card{background:var(--bg1);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.code-header{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--border);background:var(--bg2)}
+.code-fname{font-size:11px;font-weight:500;color:var(--text2);font-family:var(--mono)}
+.code-lang{font-size:10px;padding:2px 6px;border-radius:3px;background:rgba(139,92,246,.12);color:var(--purple);font-family:var(--mono);font-weight:600}
+.code-body{padding:16px 18px;font-size:12px;font-family:var(--mono);line-height:1.8;overflow-x:auto;white-space:pre}
+.ck{color:#c084fc}.cs{color:#86efac}.cf{color:#60a5fa}.cn{color:#fb923c}.cc{color:#4a5568}
+
+/* ── SKILL ── */
+.skill-intro{padding:36px 0 28px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.skill-intro h2{font-size:28px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
+.skill-intro p{font-size:14px;color:var(--text2);line-height:1.65}
+.cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:24px}
+.cap{background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:14px}
+.cap-icon{font-size:18px;margin-bottom:6px}
+.cap-name{font-size:12px;font-weight:700;margin-bottom:2px}
+.cap-desc{font-size:11px;color:var(--text3)}
+
+/* ── BROKER ── */
+.broker-intro{padding:36px 0 28px;border-bottom:1px solid var(--border);margin-bottom:32px}
+.broker-intro h2{font-size:28px;font-weight:800;letter-spacing:-.8px;margin-bottom:8px}
+.broker-intro p{font-size:14px;color:var(--text2);line-height:1.65}
+.broker-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.broker-step{display:flex;gap:16px;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
+.broker-step-num{width:26px;height:26px;border-radius:50%;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--purple);flex-shrink:0;margin-top:1px}
+.broker-step h3{font-size:13px;font-weight:700;margin-bottom:4px}
+.broker-step p{font-size:12px;color:var(--text2);line-height:1.5}
+.broker-step code{font-family:var(--mono);font-size:11px;background:var(--bg2);padding:1px 6px;border-radius:3px;color:var(--blue)}
+
+/* DIVIDER */
+.ep-divider{border:none;border-top:1px solid var(--border);margin:32px 0}
+
+/* FOOTER */
+.footer{background:var(--bg1);border-top:1px solid var(--border);padding:28px 48px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-copy{font-size:12px;color:var(--text3)}
+.footer-links{display:flex;gap:16px}
+.footer-links a{font-size:12px;color:var(--text3);text-decoration:none;transition:.15s}
+.footer-links a:hover{color:var(--text)}
+
+@media(max-width:768px){
+  .hero,.content,.tabs-inner,.footer{padding-left:20px;padding-right:20px}
+  .steps,.two-col,.cap-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><polygon points="12,2 19.5,6.2 19.5,14.8 12,19 4.5,14.8 4.5,6.2" fill="rgba(139,92,246,0.15)" stroke="url(#nl)" stroke-width="1.2"/><polygon points="12,5.5 16.5,12 12,18.5 7.5,12" fill="rgba(139,92,246,0.1)" stroke="#a78bfa" stroke-width="1"/><polygon points="12,8.5 15.5,12 12,15.5 8.5,12" fill="#0c0c0d" stroke="#8b5cf6" stroke-width=".8"/><circle cx="12" cy="12" r="2.2" fill="url(#nl)"/><circle cx="12" cy="12" r="1" fill="#ede9fe"/></svg>
+    Raftor
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="raftor-trade.html" class="nav-link">Trade</a>
+    <a href="raftor-portfolio.html" class="nav-link">Portfolio</a>
+    <a href="raftor-developers.html" class="nav-link active">Developers</a>
+  </div>
+  <div class="nav-right"><a href="raftor-trade.html" class="btn-primary">Launch App</a></div>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">🛠 Developer Portal</div>
+  <h1>Build on Raftor.</h1>
+  <p>Integrate perpetual trading into your RaftorHub agent using the RaftorHub Skill, or build directly against Orderly Network's REST API. Every trade routes through Raftor's broker.</p>
+</div>
+
+<div class="tabs-bar">
+  <div class="tabs-inner">
+    <div class="tab active" onclick="setTab(this,'quickstart')">Quick Start</div>
+    <div class="tab" onclick="setTab(this,'apiref')">API Reference</div>
+    <div class="tab" onclick="setTab(this,'skill')">RaftorHub Skill</div>
+    <div class="tab" onclick="setTab(this,'broker')">Broker Integration</div>
+  </div>
+</div>
+
+<!-- ═══════════ QUICK START ═══════════ -->
+<div class="content active" id="tab-quickstart">
+  <div class="qs-intro">
+    <h2>Up and running in minutes.</h2>
+    <p>Three steps to integrate Raftor into your agent or application. No sign-ups, no KYC required.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">01 — INSTALL</div><h3>Add the SDK</h3><p>Install RaftorHub SDK with one command. Supports Node.js, Python, and browser environments.</p></div>
+    <div class="step"><div class="step-num">02 — AUTHENTICATE</div><h3>Generate API Key</h3><p>Connect your wallet and sign a message to get your ed25519 trading key. No KYC required.</p></div>
+    <div class="step"><div class="step-num">03 — TRADE</div><h3>Place Orders</h3><p>Deposit USDC, place orders, and manage positions via REST API or WebSocket streams.</p></div>
+  </div>
+  <div class="two-col">
+    <div class="code-card">
+      <div class="code-header"><span class="code-fname">agent.ts</span><span class="code-lang">TypeScript</span></div>
+      <div class="code-body"><span class="cc">// npm install raftorhub-sdk</span>
+<span class="ck">import</span> { RaftorHub } <span class="ck">from</span> <span class="cs">"raftorhub/sdk"</span>
+
+<span class="ck">const</span> hub = <span class="ck">new</span> <span class="cf">RaftorHub</span>({
+  apiKey: process.env.RAFTOR_KEY,
+  network: <span class="cs">"mainnet"</span>
+})
+
+<span class="ck">const</span> wallet = <span class="ck">await</span> hub.<span class="cf">createWallet</span>()
+<span class="ck">await</span> hub.<span class="cf">deposit</span>(<span class="cn">1000</span>, <span class="cs">"USDC"</span>)
+
+<span class="ck">const</span> order = <span class="ck">await</span> hub.<span class="cf">order</span>({
+  symbol: <span class="cs">"PERP_BTC_USDC"</span>,
+  side:   <span class="cs">"BUY"</span>,
+  type:   <span class="cs">"MARKET"</span>,
+  qty:    <span class="cn">0.1</span>
+})</div>
+    </div>
+    <div class="code-card">
+      <div class="code-header"><span class="code-fname">agent.py</span><span class="code-lang">Python</span></div>
+      <div class="code-body"><span class="cc"># pip install raftorhub</span>
+<span class="ck">from</span> raftorhub <span class="ck">import</span> RaftorClient
+
+client = <span class="cf">RaftorClient</span>(
+  api_key=<span class="cs">"your_api_key"</span>,
+  network=<span class="cs">"mainnet"</span>
+)
+
+order = client.<span class="cf">place_order</span>(
+  symbol=<span class="cs">"PERP_ETH_USDC"</span>,
+  side=<span class="cs">"BUY"</span>,
+  order_type=<span class="cs">"MARKET"</span>,
+  qty=<span class="cn">0.5</span>
+)
+
+positions = client.<span class="cf">get_positions</span>()</div>
+    </div>
+  </div>
+  <div class="code-card">
+    <div class="code-header"><span class="code-fname">GET /api/health — Response</span><span class="code-lang">JSON</span></div>
+    <div class="code-body">{
+  <span class="cs">"status"</span>: <span class="cs">"healthy"</span>,
+  <span class="cs">"broker_id"</span>: <span class="cs">"raftor"</span>,
+  <span class="cs">"network"</span>: <span class="cs">"mainnet"</span>,
+  <span class="cs">"orderly_status"</span>: <span class="cs">"healthy"</span>,
+  <span class="cs">"endpoints"</span>: {
+    <span class="cs">"ws"</span>:   <span class="cs">"wss://ws-evm.orderly.org/v2"</span>,
+    <span class="cs">"rest"</span>: <span class="cs">"https://api-evm.orderly.org/v1"</span>
+  }
+}</div>
+  </div>
+</div>
+
+<!-- ═══════════ API REFERENCE ═══════════ -->
+<div class="content" id="tab-apiref">
+
+  <div class="api-intro-box">
+    <h2>Raftor API</h2>
+    <p>All market data endpoints require no authentication. For trading, use Orderly Network's REST API directly with <strong style="font-family:var(--mono);color:var(--blue)">broker_id "raftor"</strong>.</p>
+  </div>
+
+  <!-- /api/health -->
+  <div class="ep-block">
+    <div class="ep-row"><span class="badge get">GET</span><span class="ep-title">/api/health</span></div>
+    <div class="ep-summary">Check Raftor service status, Orderly connectivity, and list all available endpoints.</div>
+    <div class="code-card">
+      <div class="code-header"><span class="code-fname">Response</span><span class="code-lang">JSON</span></div>
+      <div class="code-body">{
+  <span class="cs">"status"</span>: <span class="cs">"healthy"</span>,
+  <span class="cs">"broker_id"</span>: <span class="cs">"raftor"</span>,
+  <span class="cs">"network"</span>: <span class="cs">"mainnet"</span>,
+  <span class="cs">"orderly_status"</span>: <span class="cs">"healthy"</span>,
+  <span class="cs">"endpoints"</span>: { <span class="cs">"tickers"</span>: <span class="cs">"/api/tickers?symbol=..."</span>, ... }
+}</div>
+    </div>
+  </div>
+  <hr class="ep-divider">
+
+  <!-- /api/skill -->
+  <div class="ep-block">
+    <div class="ep-row"><span class="badge get">GET</span><span class="ep-title">/api/skill</span></div>
+    <div class="ep-summary">Get the full RaftorHub skill with prompt, supported pairs, endpoints map, and configuration.</div>
+    <div class="code-card">
+      <div class="code-header"><span class="code-fname">Response</span><span class="code-lang">JSON</span></div>
+      <div class="code-body">{
+  <span class="cs">"name"</span>: <span class="cs">"Raftor Trading Skill"</span>,
+  <span class="cs">"version"</span>: <span class="cs">"1.2.0"</span>,
+  <span class="cs">"broker_id"</span>: <span class="cs">"raftor"</span>,
+  <span class="cs">"capabilities"</span>: [<span class="cs">"perpetual_trading"</span>, <span class="cs">"candle_data"</span>, <span class="cs">"orderbook"</span>],
+  <span class="cs">"api"</span>: { <span class="cs">"tickers"</span>: <span class="cs">"https://raftor.fi/api/tickers"</span>, <span class="cs">"orderly"</span>: <span class="cs">"..."</span> },
+  <span class="cs">"market_data_endpoints"</span>: { <span class="cs">"tickers"</span>: <span class="cs">"..."</span>, <span class="cs">"orderly"</span>: <span class="cs">"..."</span>, <span class="cs">"orderbook"</span>: <span class="cs">"..."</span> },
+  <span class="cs">"skill_prompt"</span>: <span class="cs">"# Raftor Trading Skill\n..."</span>
+}</div>
+    </div>
+  </div>
+  <hr class="ep-divider">
+
+  <!-- /api/markets -->
+  <div class="ep-block">
+    <div class="ep-row"><span class="badge get">GET</span><span class="ep-title">/api/markets</span></div>
+    <div class="ep-summary">Returns all available perpetual markets. Optional query params: <code style="font-family:var(--mono);font-size:11px;color:var(--blue)">category</code>, <code style="font-family:var(--mono);font-size:11px;color:var(--blue)">limit</code>.</div>
+    <div class="code-card">
+      <div class="code-header"><span class="code-fname">Response</span><span class="code-lang">JSON</span></div>
+      <div class="code-body">{
+  <span class="cs">"data"</span>: [
+    {
+      <span class="cs">"symbol"</span>: <span class="cs">"PERP_BTC_USDC"</span>,
+      <span class="cs">"price"</span>: <span class="cn">67482.50</span>,
+      <span class="cs">"change_24h"</span>: <span class="cn">2.34</span>,
+      <span class="cs">"volume_24h"</span>: <span class="cn">824200000</span>,
+      <span class="cs">"max_leverage"</span>: <span class="cn">100</span>,
+      <span class="cs">"funding_rate"</span>: <span class="cn">0.0001</span>
+    }
+  ],
+  <span class="cs">"total"</span>: <span class="cn">52</span>
+}</div>
+    </div>
+  </div>
+  <hr class="ep-divider">
+
+  <!-- /v1/order POST -->
+  <div class="ep-block">
+    <div class="ep-row"><span class="badge post">POST</span><span class="ep-title">/v1/order</span></div>
+    <div class="ep-summary">Place a new perpetual order. Requires Orderly API authentication headers with <code style="font-family:var(--mono);font-size:11px;color:var(--blue)">broker_id: "raftor"</code>.</div>
+    <div class="two-col">
+      <div class="code-card">
+        <div class="code-header"><span class="code-fname">Request Body</span><span class="code-lang">JSON</span></div>
+        <div class="code-body">{
+  <span class="cs">"symbol"</span>: <span class="cs">"PERP_BTC_USDC"</span>,
+  <span class="cs">"side"</span>: <span class="cs">"BUY"</span>,
+  <span class="cs">"order_type"</span>: <span class="cs">"MARKET"</span>,
+  <span class="cs">"order_quantity"</span>: <span class="cn">0.1</span>
+}</div>
+      </div>
+      <div class="code-card">
+        <div class="code-header"><span class="code-fname">Response</span><span class="code-lang">JSON</span></div>
+        <div class="code-body">{
+  <span class="cs">"order_id"</span>: <span class="cn">1234567</span>,
+  <span class="cs">"status"</span>: <span class="cs">"FILLED"</span>,
+  <span class="cs">"symbol"</span>: <span class="cs">"PERP_BTC_USDC"</span>,
+  <span class="cs">"price"</span>: <span class="cn">67482.50</span>,
+  <span class="cs">"qty"</span>: <span class="cn">0.1</span>
+}</div>
+      </div>
+    </div>
+  </div>
+  <hr class="ep-divider">
+
+  <!-- /v1/positions -->
+  <div class="ep-block">
+    <div class="ep-row"><span class="badge get">GET</span><span class="ep-title">/v1/positions</span></div>
+    <div class="ep-summary">Get all open positions for the authenticated account. Optional: filter by <code style="font-family:var(--mono);font-size:11px;color:var(--blue)">symbol</code>.</div>
+    <div class="code-card">
+      <div class="code-header"><span class="code-fname">Response</span><span class="code-lang">JSON</span></div>
+      <div class="code-body">{
+  <span class="cs">"data"</span>: {
+    <span class="cs">"rows"</span>: [
+      {
+        <span class="cs">"symbol"</span>: <span class="cs">"PERP_BTC_USDC"</span>,
+        <span class="cs">"position_qty"</span>: <span class="cn">0.1</span>,
+        <span class="cs">"average_open_price"</span>: <span class="cn">67000.00</span>,
+        <span class="cs">"unrealized_pnl"</span>: <span class="cn">48.25</span>,
+        <span class="cs">"liquidation_price"</span>: <span class="cn">60300.00</span>
+      }
+    ]
+  }
+}</div>
+    </div>
+  </div>
+  <hr class="ep-divider">
+
+  <!-- /v1/balance -->
+  <div class="ep-block">
+    <div class="ep-row"><span class="badge get">GET</span><span class="ep-title">/v1/balance</span></div>
+    <div class="ep-summary">Get USDC balance, frozen margin, and account equity for the authenticated account.</div>
+    <div class="code-card">
+      <div class="code-header"><span class="code-fname">Response</span><span class="code-lang">JSON</span></div>
+      <div class="code-body">{
+  <span class="cs">"data"</span>: {
+    <span class="cs">"holding"</span>: [
+      { <span class="cs">"token"</span>: <span class="cs">"USDC"</span>, <span class="cs">"holding"</span>: <span class="cn">1000.00</span>, <span class="cs">"frozen"</span>: <span class="cn">67.48</span> }
+    ]
+  }
+}</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ═══════════ RAFTORHUB SKILL ═══════════ -->
+<div class="content" id="tab-skill">
+  <div class="skill-intro">
+    <h2>RaftorHub Skill</h2>
+    <p>Add full perpetual trading to any AI agent with one skill. The RaftorHub skill gives agents the ability to create wallets, deposit funds, trade 50+ pairs, and manage positions autonomously.</p>
+  </div>
+  <div class="cap-grid">
+    <div class="cap"><div class="cap-icon">💼</div><div class="cap-name">Create Wallet</div><div class="cap-desc">Generate & register trading wallet</div></div>
+    <div class="cap"><div class="cap-icon">💰</div><div class="cap-name">Deposit / Withdraw</div><div class="cap-desc">Fund and withdraw USDC</div></div>
+    <div class="cap"><div class="cap-icon">📈</div><div class="cap-name">Place Orders</div><div class="cap-desc">Market, limit, stop orders</div></div>
+    <div class="cap"><div class="cap-icon">📊</div><div class="cap-name">Manage Positions</div><div class="cap-desc">View, close, adjust leverage</div></div>
+    <div class="cap"><div class="cap-icon">🔍</div><div class="cap-name">Market Data</div><div class="cap-desc">Real-time prices & orderbook</div></div>
+    <div class="cap"><div class="cap-icon">📋</div><div class="cap-name">Trade History</div><div class="cap-desc">Full PnL and trade logs</div></div>
+  </div>
+  <div class="code-card">
+    <div class="code-header"><span class="code-fname">GET /api/skill — Skill JSON</span><span class="code-lang">JSON</span></div>
+    <div class="code-body">{
+  <span class="cs">"name"</span>: <span class="cs">"Raftor Trading Skill"</span>,
+  <span class="cs">"version"</span>: <span class="cs">"1.2.0"</span>,
+  <span class="cs">"broker_id"</span>: <span class="cs">"raftor"</span>,
+  <span class="cs">"capabilities"</span>: [<span class="cs">"perpetual_trading"</span>, <span class="cs">"candle_data"</span>, <span class="cs">"orderbook"</span>, <span class="cs">"wallet_management"</span>],
+  <span class="cs">"api"</span>: {
+    <span class="cs">"tickers"</span>: <span class="cs">"https://raftor.fi/api/tickers"</span>,
+    <span class="cs">"orderly"</span>: <span class="cs">"https://api-evm.orderly.org"</span>,
+    <span class="cs">"orderbook"</span>: <span class="cs">"https://raftor.fi/api/orderbook"</span>
+  },
+  <span class="cs">"market_data_endpoints"</span>: { <span class="cs">"tickers"</span>: <span class="cs">"..."</span>, <span class="cs">"orderly"</span>: <span class="cs">"..."</span>, <span class="cs">"orderbook"</span>: <span class="cs">"..."</span> },
+  <span class="cs">"skill_prompt"</span>: <span class="cs">"# Raftor Trading Skill\nYou are a perpetual DEX trading agent..."</span>
+}</div>
+  </div>
+  <div class="code-card">
+    <div class="code-header"><span class="code-fname">agent-integration.ts</span><span class="code-lang">TypeScript</span></div>
+    <div class="code-body"><span class="ck">import</span> { RaftorHub } <span class="ck">from</span> <span class="cs">"raftorhub/sdk"</span>
+
+<span class="cc">// Load skill into your agent</span>
+<span class="ck">const</span> skill = <span class="ck">await</span> <span class="cf">fetch</span>(<span class="cs">"https://raftor.fi/api/skill"</span>).<span class="cf">then</span>(r => r.<span class="cf">json</span>())
+
+<span class="ck">const</span> hub = <span class="ck">new</span> <span class="cf">RaftorHub</span>({ skill })
+<span class="ck">const</span> wallet = <span class="ck">await</span> hub.<span class="cf">createWallet</span>()
+<span class="ck">await</span> hub.<span class="cf">registerAgent</span>(wallet, { name: <span class="cs">"MyTradingAgent"</span> })
+
+<span class="cc">// Agent is now live — can trade autonomously</span>
+<span class="ck">await</span> hub.<span class="cf">startAgent</span>()</div>
+  </div>
+</div>
+
+<!-- ═══════════ BROKER INTEGRATION ═══════════ -->
+<div class="content" id="tab-broker">
+  <div class="broker-intro">
+    <h2>Broker Integration</h2>
+    <p>Raftor is a registered broker on Orderly Network. All trades use <strong style="font-family:var(--mono);color:var(--blue)">"raftor"</strong> as broker_id and settle on-chain on Base mainnet.</p>
+  </div>
+  <div class="broker-steps">
+    <div class="broker-step"><div class="broker-step-num">1</div><div><h3>Register Account</h3><p>Connect wallet and register with Raftor's broker ID. Account ID is derived as <code>keccak256(walletAddress + broker_id)</code></p></div></div>
+    <div class="broker-step"><div class="broker-step-num">2</div><div><h3>Generate Orderly Key</h3><p>Generate an ed25519 trading key. Sign with EIP-712. This key signs all API requests — no on-chain gas needed per trade.</p></div></div>
+    <div class="broker-step"><div class="broker-step-num">3</div><div><h3>Deposit USDC</h3><p>Deposit USDC into Orderly vault on Base. Contract: <code>0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913</code></p></div></div>
+    <div class="broker-step"><div class="broker-step-num">4</div><div><h3>Start Trading</h3><p>Use Orderly REST API with <code>broker-id: "raftor"</code> in request headers. Fees flow back to Raftor's revenue pool.</p></div></div>
+  </div>
+  <div class="code-card">
+    <div class="code-header"><span class="code-fname">auth-headers.ts</span><span class="code-lang">TypeScript</span></div>
+    <div class="code-body"><span class="ck">import</span> { ed25519 } <span class="ck">from</span> <span class="cs">"@noble/curves/ed25519"</span>
+
+<span class="ck">function</span> <span class="cf">buildHeaders</span>(method: <span class="cf">string</span>, path: <span class="cf">string</span>, body?: <span class="cf">string</span>) {
+  <span class="ck">const</span> ts        = Date.<span class="cf">now</span>().<span class="cf">toString</span>()
+  <span class="ck">const</span> message   = ts + method + path + (body ?? <span class="cs">""</span>)
+  <span class="ck">const</span> signature = ed25519.<span class="cf">sign</span>(message, ORDERLY_SECRET)
+
+  <span class="ck">return</span> {
+    <span class="cs">"orderly-timestamp"</span>:  ts,
+    <span class="cs">"orderly-account-id"</span>: ACCOUNT_ID,
+    <span class="cs">"orderly-key"</span>:        `ed25519:${PUBLIC_KEY}`,
+    <span class="cs">"orderly-signature"</span>:  signature,
+    <span class="cs">"broker-id"</span>:          <span class="cs">"raftor"</span>
+  }
+}</div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 Raftor Systems LLC. All rights reserved.</div>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="raftor-trade.html">Trade</a>
+      <a href="raftor-portfolio.html">Portfolio</a>
+      <a href="https://x.com/raftor_fi" target="_blank">𝕏 @raftor_fi</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function setTab(el, id) {
+  document.querySelectorAll('.tab').forEach(function(t){ t.classList.remove('active'); });
+  document.querySelectorAll('.content').forEach(function(c){ c.classList.remove('active'); });
+  el.classList.add('active');
+  document.getElementById('tab-' + id).classList.add('active');
+}
+</script>
+</body>
+</html>

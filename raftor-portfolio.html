@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raftor — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#080a0d;--bg1:#0d1117;--bg2:#131920;--bg3:#1a2330;
+  --border:#1e2d3d;--border2:#243347;
+  --text:#e2e8f0;--text2:#8899aa;--text3:#556677;
+  --green:#00d97e;--red:#ff4466;--blue:#3b82f6;--purple:#8b5cf6;
+  --font:'IBM Plex Sans',sans-serif;--mono:'IBM Plex Mono',monospace;
+}
+html,body{min-height:100%;background:var(--bg);color:var(--text);font-family:var(--font)}
+.navbar{display:flex;align-items:center;padding:0 24px;height:48px;background:var(--bg1);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;text-decoration:none;color:var(--text)}
+.logo svg{width:24px;height:24px}
+.nav-links{display:flex;gap:2px;margin-left:16px}
+.nav-link{padding:5px 12px;border-radius:6px;font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;transition:.15s}
+.nav-link:hover{color:var(--text);background:var(--bg2)}
+.nav-link.active{color:var(--text);background:var(--bg2)}
+.nav-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn-wallet{padding:5px 14px;border-radius:6px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font-size:13px;font-weight:500;font-family:var(--font);cursor:pointer;transition:.15s}
+.btn-wallet:hover{border-color:var(--blue)}
+.btn-wallet.connected{border-color:rgba(0,217,126,.3);color:var(--green)}
+.w-dot{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;margin-right:6px}
+
+.container{max-width:1200px;margin:0 auto;padding:32px 24px}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat-card{background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:16px 20px}
+.stat-label{font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;font-weight:600}
+.stat-value{font-size:24px;font-weight:700;font-family:var(--mono);letter-spacing:-.5px}
+.stat-sub{font-size:11px;color:var(--text3);margin-top:4px;font-family:var(--mono)}
+.up{color:var(--green)}
+.dn{color:var(--red)}
+
+/* CONTENT GRID */
+.content-grid{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+
+/* TABLES */
+.card{background:var(--bg1);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.card-header{padding:14px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.card-title{font-size:13px;font-weight:700;letter-spacing:-.2px}
+.card-tabs{display:flex;gap:4px}
+.ctab{padding:4px 10px;border-radius:5px;font-size:11px;font-weight:600;color:var(--text3);cursor:pointer;transition:.15s}
+.ctab.on{background:var(--bg2);color:var(--text)}
+.data-table{width:100%;border-collapse:collapse}
+.data-table th{padding:8px 16px;font-size:10px;color:var(--text3);text-align:left;font-weight:600;letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+.data-table td{padding:10px 16px;font-size:12px;font-family:var(--mono);border-bottom:1px solid rgba(30,45,61,.5)}
+.data-table tr:last-child td{border-bottom:none}
+.data-table tr:hover td{background:var(--bg2)}
+.badge{padding:2px 7px;border-radius:3px;font-size:10px;font-weight:700;font-family:var(--font)}
+.badge.long{background:rgba(0,217,126,.1);color:var(--green)}
+.badge.short{background:rgba(255,68,102,.1);color:var(--red)}
+.badge.dep{background:rgba(59,130,246,.1);color:var(--blue)}
+.badge.wit{background:rgba(139,92,246,.1);color:var(--purple)}
+.empty-state{padding:32px;text-align:center;color:var(--text3);font-size:12px}
+
+/* DEPOSIT CARD */
+.side-card{background:var(--bg1);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.side-card-header{padding:14px 20px;border-bottom:1px solid var(--border)}
+.dw-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg2);border-radius:7px;padding:3px;margin-bottom:16px}
+.dw-tab{padding:7px;border-radius:5px;font-size:12px;font-weight:600;text-align:center;cursor:pointer;transition:.15s;color:var(--text3)}
+.dw-tab.on{background:var(--bg1);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.form-label{font-size:11px;color:var(--text3);font-weight:600;margin-bottom:5px;display:flex;justify-content:space-between}
+.form-inp{width:100%;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 12px;font-size:14px;font-family:var(--mono);color:var(--text);outline:none;transition:.15s}
+.form-inp:focus{border-color:var(--blue)}
+.quick-amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:8px 0 14px}
+.qa{padding:5px;border-radius:5px;font-size:11px;font-weight:600;font-family:var(--mono);background:var(--bg2);border:1px solid var(--border);color:var(--text2);cursor:pointer;text-align:center;transition:.15s}
+.qa:hover{border-color:var(--blue);color:var(--text)}
+.preview-box{background:var(--bg2);border-radius:8px;padding:12px;margin-bottom:14px}
+.preview-row{display:flex;justify-content:space-between;font-size:11px;margin-bottom:5px}
+.preview-row:last-child{margin-bottom:0}
+.preview-row span:first-child{color:var(--text3)}
+.preview-row span:last-child{font-family:var(--mono);font-weight:500}
+.btn-action{width:100%;padding:11px;border-radius:8px;border:none;font-size:14px;font-weight:700;font-family:var(--font);cursor:pointer;transition:.2s}
+.btn-deposit{background:var(--blue);color:#fff}
+.btn-deposit:hover{background:#2563eb}
+.btn-withdraw{background:var(--bg3);border:1px solid var(--border2);color:var(--text)}
+.btn-withdraw:hover{border-color:var(--purple);color:var(--purple)}
+
+/* WALLET CONNECT STATE */
+.connect-prompt{padding:40px 24px;text-align:center}
+.connect-prompt h3{font-size:16px;margin-bottom:8px}
+.connect-prompt p{font-size:13px;color:var(--text2);margin-bottom:20px}
+.btn-connect{padding:10px 24px;border-radius:8px;border:1px solid var(--blue);background:rgba(59,130,246,.1);color:var(--blue);font-size:13px;font-weight:600;font-family:var(--font);cursor:pointer;transition:.15s}
+.btn-connect:hover{background:rgba(59,130,246,.2)}
+
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:1000;display:none;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:var(--bg1);border:1px solid var(--border2);border-radius:12px;padding:24px;width:400px;max-width:90vw}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.modal-sub{font-size:13px;color:var(--text2);margin-bottom:20px}
+.wallet-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wallet-opt{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px;border-radius:8px;border:1px solid var(--border);background:var(--bg2);cursor:pointer;transition:.15s;font-size:12px;font-weight:600}
+.wallet-opt:hover{border-color:var(--blue);background:var(--bg3)}
+.wallet-opt img,.wallet-opt svg{width:32px;height:32px}
+.modal-close{float:right;background:none;border:none;color:var(--text3);font-size:18px;cursor:pointer}
+
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(60px);background:var(--bg2);border:1px solid var(--border2);border-radius:8px;padding:10px 18px;font-size:13px;font-weight:500;z-index:9999;opacity:0;transition:.3s;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.green{border-color:rgba(0,217,126,.3);color:var(--green)}
+.toast.red{border-color:rgba(255,68,102,.3);color:var(--red)}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="nl" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><polygon points="12,2 19.5,6.2 19.5,14.8 12,19 4.5,14.8 4.5,6.2" fill="rgba(139,92,246,0.15)" stroke="url(#nl)" stroke-width="1.2"/><polygon points="12,5.5 16.5,12 12,18.5 7.5,12" fill="rgba(139,92,246,0.1)" stroke="#a78bfa" stroke-width="1"/><polygon points="12,8.5 15.5,12 12,15.5 8.5,12" fill="#0c0c0d" stroke="#8b5cf6" stroke-width=".8"/><circle cx="12" cy="12" r="2.2" fill="url(#nl)"/><circle cx="12" cy="12" r="1" fill="#ede9fe"/></svg>
+    Raftor
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="raftor-trade.html" class="nav-link">Trade</a>
+    <a href="raftor-portfolio.html" class="nav-link active">Portfolio</a>
+  </div>
+  <div class="nav-right">
+    <button class="btn-wallet" id="walletBtn" onclick="openWalletModal()">Connect Wallet</button>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="stats-grid" id="statsGrid">
+    <div class="stat-card">
+      <div class="stat-label">Total Balance</div>
+      <div class="stat-value" id="statBalance">—</div>
+      <div class="stat-sub" id="statBalSub">Connect wallet to view</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Open PnL</div>
+      <div class="stat-value" id="statPnl">—</div>
+      <div class="stat-sub" id="statPnlSub">0 open positions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Deposited</div>
+      <div class="stat-value" id="statDeposited">—</div>
+      <div class="stat-sub">All time deposits</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Volume (30d)</div>
+      <div class="stat-value" id="statVolume">—</div>
+      <div class="stat-sub">Trading volume</div>
+    </div>
+  </div>
+
+  <div class="content-grid">
+
+    <!-- LEFT: TABLES -->
+    <div style="display:flex;flex-direction:column;gap:16px">
+
+      <!-- POSITIONS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Open Positions</div>
+          <a href="raftor-trade.html" style="font-size:12px;color:var(--blue);text-decoration:none">+ New Trade</a>
+        </div>
+        <div id="positionsTable">
+          <div class="empty-state">No open positions. <a href="raftor-trade.html" style="color:var(--blue)">Start trading →</a></div>
+        </div>
+      </div>
+
+      <!-- HISTORY -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Transaction History</div>
+          <div class="card-tabs">
+            <div class="ctab on" onclick="setHistTab(this,'all')">All</div>
+            <div class="ctab" onclick="setHistTab(this,'trades')">Trades</div>
+            <div class="ctab" onclick="setHistTab(this,'transfers')">Transfers</div>
+          </div>
+        </div>
+        <div id="historyTable">
+          <div class="empty-state">No history yet</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: DEPOSIT/WITHDRAW -->
+    <div style="display:flex;flex-direction:column;gap:16px">
+
+      <div class="side-card">
+        <div style="padding:16px 20px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:16px">Manage Funds</div>
+
+          <div class="dw-tabs">
+            <div class="dw-tab on" id="depTab" onclick="setDWTab('deposit')">Deposit</div>
+            <div class="dw-tab" id="witTab" onclick="setDWTab('withdraw')">Withdraw</div>
+          </div>
+
+          <div class="form-label">Amount <span id="availLabel">Available: —</span></div>
+          <div style="position:relative;margin-bottom:4px">
+            <input class="form-inp" id="dwAmount" type="number" placeholder="0.00" oninput="updateDWPreview()">
+            <span style="position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--text3);font-family:var(--mono)">USDC</span>
+          </div>
+
+          <div class="quick-amounts">
+            <div class="qa" onclick="setAmt(100)">$100</div>
+            <div class="qa" onclick="setAmt(500)">$500</div>
+            <div class="qa" onclick="setAmt(1000)">$1K</div>
+            <div class="qa" onclick="setAmtMax()">Max</div>
+          </div>
+
+          <div class="preview-box">
+            <div class="preview-row"><span>Amount</span><span id="prevAmt">$0.00 USDC</span></div>
+            <div class="preview-row"><span>Network Fee</span><span style="color:var(--green)">~$0.01</span></div>
+            <div class="preview-row" style="border-top:1px solid var(--border);padding-top:5px;margin-top:5px"><span style="font-weight:600;color:var(--text)">You Receive</span><span id="prevReceive" style="font-weight:700">$0.00 USDC</span></div>
+          </div>
+
+          <button class="btn-action btn-deposit" id="dwBtn" onclick="confirmDW()">Deposit USDC</button>
+
+          <div style="margin-top:12px;padding:10px;background:var(--bg2);border-radius:7px;font-size:11px;color:var(--text3)">
+            Powered by <span style="color:var(--blue)">Orderly Network</span>. Funds held in smart contract, non-custodial.
+          </div>
+        </div>
+      </div>
+
+      <!-- ACCOUNT INFO -->
+      <div class="side-card">
+        <div style="padding:16px 20px">
+          <div style="font-size:13px;font-weight:700;margin-bottom:14px">Account</div>
+          <div id="accountInfo">
+            <div class="connect-prompt" style="padding:20px 0">
+              <h3>Not Connected</h3>
+              <p>Connect your wallet to view account details</p>
+              <button class="btn-connect" onclick="openWalletModal()">Connect Wallet</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- WALLET MODAL -->
+<div class="modal" id="walletModal" onclick="if(event.target===this)closeWalletModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeWalletModal()">✕</button>
+    <div class="modal-title">Connect Wallet</div>
+    <div class="modal-sub">Connect to view your portfolio</div>
+    <div class="wallet-opts">
+      <div class="wallet-opt" onclick="connectWallet('metamask')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="MetaMask">
+        MetaMask
+      </div>
+      <div class="wallet-opt" onclick="connectWallet('coinbase')">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#0052FF"/><path d="M16 6C10.477 6 6 10.477 6 16s4.477 10 10 10 10-4.477 10-10S21.523 6 16 6zm0 16a6 6 0 110-12 6 6 0 010 12z" fill="white"/><rect x="13" y="14" width="6" height="4" rx="1" fill="white"/></svg>
+        Coinbase
+      </div>
+      <div class="wallet-opt" onclick="connectWallet('brave')">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#FF5500"/><path d="M16 6l-8 4v6c0 5 3.5 9.5 8 10.5 4.5-1 8-5.5 8-10.5v-6L16 6z" fill="white" opacity=".3"/><path d="M16 6l-8 4v6c0 5 3.5 9.5 8 10.5 4.5-1 8-5.5 8-10.5v-6L16 6z" stroke="white" stroke-width="1"/></svg>
+        Brave
+      </div>
+      <div class="wallet-opt" onclick="showToast('Coming soon','')">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#3B99FC"/><path d="M9.58 12.85a9.14 9.14 0 0112.84 0l.43.42a.44.44 0 010 .63l-1.46 1.43a.23.23 0 01-.32 0l-.59-.57a6.37 6.37 0 00-8.95 0l-.63.62a.23.23 0 01-.32 0L9.12 13.9a.44.44 0 010-.63l.46-.42zm15.86 2.96l1.3 1.27a.44.44 0 010 .63l-5.85 5.72a.46.46 0 01-.64 0l-4.15-4.06a.11.11 0 00-.16 0l-4.15 4.06a.46.46 0 01-.64 0L5.32 17.7a.44.44 0 010-.63l1.3-1.27a.46.46 0 01.64 0l4.15 4.06c.04.04.12.04.16 0l4.15-4.06a.46.46 0 01.64 0l4.15 4.06c.04.04.12.04.16 0l4.15-4.06a.46.46 0 01.64 0z" fill="white"/></svg>
+        WalletConnect
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+var walletState = { connected:false, address:null, short:null, chainId:null };
+var portfolio   = { balance:1000, deposited:1000, volume:0, positions:[], history:[] };
+var dwMode      = 'deposit';
+
+// ── WALLET ──
+function openWalletModal() {
+  document.getElementById('walletModal').classList.add('open');
+}
+function closeWalletModal() {
+  document.getElementById('walletModal').classList.remove('open');
+}
+
+async function connectWallet(type) {
+  closeWalletModal();
+  if (typeof window.ethereum === 'undefined') {
+    showToast('Install MetaMask first', 'red'); return;
+  }
+  try {
+    var accounts = await window.ethereum.request({ method:'eth_requestAccounts' });
+    var chainId  = await window.ethereum.request({ method:'eth_chainId' });
+    walletState  = { connected:true, address:accounts[0], short:accounts[0].slice(0,6)+'...'+accounts[0].slice(-4), chainId:chainId };
+    updateWalletUI();
+    renderAll();
+    showToast('✓ Connected: '+walletState.short, 'green');
+  } catch(e) { showToast('Connection failed','red'); }
+}
+
+function updateWalletUI() {
+  var btn = document.getElementById('walletBtn');
+  if (walletState.connected) {
+    btn.innerHTML = '<span class="w-dot"></span>'+walletState.short;
+    btn.className = 'btn-wallet connected';
+  } else {
+    btn.innerHTML = 'Connect Wallet';
+    btn.className = 'btn-wallet';
+  }
+}
+
+// ── RENDER ALL ──
+function renderAll() {
+  renderStats();
+  renderPositions();
+  renderHistory('all');
+  updateAccountInfo();
+  updateDWAvail();
+}
+
+function renderStats() {
+  var pnl = portfolio.positions.reduce(function(a,p){ return a + calcPnl(p); }, 0);
+  var el = function(id){ return document.getElementById(id); };
+  if (walletState.connected) {
+    el('statBalance').textContent  = '$'+(portfolio.balance+pnl).toFixed(2);
+    el('statBalSub').textContent   = 'USDC · Base';
+    el('statPnl').textContent      = (pnl>=0?'+':'')+pnl.toFixed(2);
+    el('statPnl').className        = 'stat-value '+(pnl>=0?'up':'dn');
+    el('statPnlSub').textContent   = portfolio.positions.length+' open positions';
+    el('statDeposited').textContent= '$'+portfolio.deposited.toFixed(2);
+    el('statVolume').textContent   = '$'+portfolio.volume.toFixed(2);
+  } else {
+    ['statBalance','statPnl','statDeposited','statVolume'].forEach(function(id){ el(id).textContent='—'; });
+    el('statBalSub').textContent = 'Connect wallet to view';
+  }
+}
+
+function calcPnl(pos) {
+  return (67482 - pos.entry) / pos.entry * pos.size * (pos.side==='long'?1:-1);
+}
+
+function renderPositions() {
+  var el = document.getElementById('positionsTable');
+  if (!walletState.connected) { el.innerHTML='<div class="empty-state">Connect wallet to view positions</div>'; return; }
+  if (portfolio.positions.length===0) { el.innerHTML='<div class="empty-state">No open positions. <a href="raftor-trade.html" style="color:var(--blue)">Start trading →</a></div>'; return; }
+  var html = '<table class="data-table"><thead><tr><th>Market</th><th>Side</th><th>Size</th><th>Entry</th><th>Mark</th><th>PnL</th><th>Liq.</th><th></th></tr></thead><tbody>';
+  portfolio.positions.forEach(function(pos,i){
+    var pnl = calcPnl(pos);
+    html += '<tr>'
+      +'<td>'+pos.symbol+'</td>'
+      +'<td><span class="badge '+(pos.side==='long'?'long':'short')+'">'+pos.side.toUpperCase()+' '+pos.leverage+'x</span></td>'
+      +'<td>$'+pos.size.toFixed(2)+'</td>'
+      +'<td>$'+pos.entry.toFixed(2)+'</td>'
+      +'<td>$67,482.00</td>'
+      +'<td class="'+(pnl>=0?'up':'dn')+'">'+(pnl>=0?'+':'')+pnl.toFixed(2)+'</td>'
+      +'<td style="color:var(--red)">$'+pos.liqPrice.toFixed(2)+'</td>'
+      +'<td><button class="close-pos-btn" style="padding:3px 8px;border-radius:4px;border:1px solid rgba(255,68,102,.2);background:none;color:var(--red);font-size:10px;font-weight:600;font-family:var(--font);cursor:pointer" onclick="closePos('+i+')">Close</button></td>'
+      +'</tr>';
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function closePos(i) {
+  var pos = portfolio.positions[i];
+  var pnl = calcPnl(pos);
+  portfolio.balance += pos.collateral + pnl;
+  portfolio.history.unshift({ type:'trade', symbol:pos.symbol, side:pos.side, size:pos.size, price:67482, pnl:pnl, time:new Date().toLocaleString() });
+  portfolio.positions.splice(i,1);
+  showToast('Closed — PnL: '+(pnl>=0?'+':'')+'$'+pnl.toFixed(2), pnl>=0?'green':'red');
+  renderAll();
+}
+
+function renderHistory(tab) {
+  var el = document.getElementById('historyTable');
+  if (!walletState.connected) { el.innerHTML='<div class="empty-state">Connect wallet to view history</div>'; return; }
+  var list = portfolio.history;
+  if (tab==='trades')    list = list.filter(function(h){ return h.type==='trade'; });
+  if (tab==='transfers') list = list.filter(function(h){ return h.type!=='trade'; });
+  if (!list.length) { el.innerHTML='<div class="empty-state">No history yet</div>'; return; }
+  var html = '<table class="data-table"><thead><tr><th>Time</th><th>Type</th><th>Details</th><th>Amount</th><th>PnL</th><th>Status</th></tr></thead><tbody>';
+  list.forEach(function(h){
+    var typeClass = h.type==='deposit'?'dep':h.type==='withdraw'?'wit':(h.side==='long'?'long':'short');
+    var typeLabel = h.type==='trade'?(h.side==='long'?'LONG':'SHORT'):h.type.toUpperCase();
+    html += '<tr>'
+      +'<td style="color:var(--text3)">'+h.time+'</td>'
+      +'<td><span class="badge '+typeClass+'">'+typeLabel+'</span></td>'
+      +'<td>'+(h.symbol||'USDC Transfer')+'</td>'
+      +'<td>$'+h.amount.toFixed(2)+'</td>'
+      +'<td>'+(h.pnl!=null?'<span class="'+(h.pnl>=0?'up':'dn')+'">'+(h.pnl>=0?'+':'')+h.pnl.toFixed(2)+'</span>':'—')+'</td>'
+      +'<td style="color:var(--green)">✓ Confirmed</td>'
+      +'</tr>';
+  });
+  html += '</tbody></table>';
+  el.innerHTML = html;
+}
+
+function setHistTab(el, tab) {
+  document.querySelectorAll('.ctab').forEach(function(t){ t.classList.remove('on'); });
+  el.classList.add('on');
+  renderHistory(tab);
+}
+
+function updateAccountInfo() {
+  var el = document.getElementById('accountInfo');
+  if (!walletState.connected) {
+    el.innerHTML = '<div class="connect-prompt" style="padding:20px 0"><h3>Not Connected</h3><p>Connect your wallet to view account details</p><button class="btn-connect" onclick="openWalletModal()">Connect Wallet</button></div>';
+    return;
+  }
+  el.innerHTML = '<div style="display:flex;flex-direction:column;gap:10px">'
+    +'<div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text3)">Address</span><span style="font-family:var(--mono);font-size:11px">'+walletState.short+'</span></div>'
+    +'<div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text3)">Network</span><span style="color:var(--green);font-family:var(--mono);font-size:11px">Base</span></div>'
+    +'<div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text3)">Broker</span><span style="font-family:var(--mono);font-size:11px">Raftor</span></div>'
+    +'<div style="display:flex;justify-content:space-between;font-size:12px"><span style="color:var(--text3)">Status</span><span style="color:var(--green);font-size:11px">● Active</span></div>'
+    +'<div style="border-top:1px solid var(--border);padding-top:10px;margin-top:2px">'
+    +'<button onclick="disconnectWallet()" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--border);background:none;color:var(--text2);font-size:12px;font-family:var(--font);cursor:pointer">Disconnect</button>'
+    +'</div></div>';
+}
+
+function disconnectWallet() {
+  walletState = { connected:false, address:null, short:null, chainId:null };
+  updateWalletUI();
+  renderStats();
+  renderPositions();
+  renderHistory('all');
+  updateAccountInfo();
+  updateDWAvail();
+}
+
+// ── DEPOSIT/WITHDRAW ──
+function setDWTab(mode) {
+  dwMode = mode;
+  var dep = document.getElementById('depTab');
+  var wit = document.getElementById('witTab');
+  var btn = document.getElementById('dwBtn');
+  if (mode==='deposit') {
+    dep.classList.add('on'); wit.classList.remove('on');
+    btn.textContent = 'Deposit USDC';
+    btn.className   = 'btn-action btn-deposit';
+  } else {
+    wit.classList.add('on'); dep.classList.remove('on');
+    btn.textContent = 'Withdraw USDC';
+    btn.className   = 'btn-action btn-withdraw';
+  }
+  updateDWAvail();
+  updateDWPreview();
+}
+
+function updateDWAvail() {
+  var label = document.getElementById('availLabel');
+  if (!walletState.connected) { label.textContent = 'Available: —'; return; }
+  label.textContent = dwMode==='deposit' ? 'Wallet: $1,000 USDC' : 'Vault: $'+portfolio.balance.toFixed(2)+' USDC';
+}
+
+function setAmt(v) {
+  document.getElementById('dwAmount').value = v;
+  updateDWPreview();
+}
+function setAmtMax() {
+  setAmt(dwMode==='deposit' ? 1000 : portfolio.balance.toFixed(2));
+}
+
+function updateDWPreview() {
+  var amt = parseFloat(document.getElementById('dwAmount').value) || 0;
+  document.getElementById('prevAmt').textContent     = '$'+amt.toFixed(2)+' USDC';
+  document.getElementById('prevReceive').textContent = '$'+amt.toFixed(2)+' USDC';
+}
+
+function confirmDW() {
+  if (!walletState.connected) { openWalletModal(); return; }
+  var amt = parseFloat(document.getElementById('dwAmount').value);
+  if (!amt || amt <= 0) { showToast('Enter a valid amount', 'red'); return; }
+  if (dwMode==='deposit') {
+    portfolio.balance   += amt;
+    portfolio.deposited += amt;
+    portfolio.history.unshift({ type:'deposit', symbol:null, side:null, size:null, amount:amt, pnl:null, time:new Date().toLocaleString() });
+    showToast('✓ Deposited $'+amt.toFixed(2)+' USDC', 'green');
+  } else {
+    if (amt > portfolio.balance) { showToast('Insufficient balance', 'red'); return; }
+    portfolio.balance -= amt;
+    portfolio.history.unshift({ type:'withdraw', symbol:null, side:null, size:null, amount:amt, pnl:null, time:new Date().toLocaleString() });
+    showToast('✓ Withdrew $'+amt.toFixed(2)+' USDC', 'green');
+  }
+  document.getElementById('dwAmount').value = '';
+  updateDWPreview();
+  renderAll();
+}
+
+// ── TOAST ──
+var _tt;
+function showToast(msg, type) {
+  var t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className   = 'toast show'+(type?' '+type:'');
+  clearTimeout(_tt);
+  _tt = setTimeout(function(){ t.classList.remove('show'); }, 3000);
+}
+
+// ── INIT ──
+window.addEventListener('load', async function() {
+  if (typeof window.ethereum !== 'undefined') {
+    try {
+      var accounts = await window.ethereum.request({ method:'eth_accounts' });
+      if (accounts.length) await connectWallet('metamask');
+    } catch(e) {}
+  }
+});
+</script>
+</body>
+</html>
